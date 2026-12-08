@@ -3,13 +3,11 @@
 
 from openupgradelib import openupgrade
 
-from odoo.tools.sql import column_exists
-
 RENAME_MAP = {
     "dns_domain_zone": [
         ("owner_partner_id", "invoice_partner_id"),
-        ("renew_date", "renewal_date")
-        ],
+        ("renew_date", "renewal_date"),
+    ],
     "dns_record": [("owner_partner_id", "invoice_partner_id")],
 }
 
