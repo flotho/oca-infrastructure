@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="partner_dns_form" model="ir.ui.view">
+        <field name="name">DNS infos on partner form</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="inherit_id" ref="base.view_partner_form"></field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="action"
+                    name="%(base_dns_infrastructure.dns_zone_action)d"
+                    icon="fa-server"
+                    invisible="domain_zone_count == 0">
+                    <field string="DNS Zones" name="domain_zone_count" widget="statinfo" />
+                </button>
+                <button class="oe_stat_button" type="action"
+                    name="%(base_dns_infrastructure.dns_record_action)d"
+                    icon="fa-building"
+                    invisible="domain_record_count == 0">
+                    <field string="DNS Records" name="domain_record_count" widget="statinfo" />
+                </button>
+            </div>
+        </field>
+    </record>
+
+</odoo>

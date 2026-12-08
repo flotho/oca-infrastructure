@@ -4,6 +4,8 @@
         <field name="name">DNS Domain Zones</field>
         <field name="res_model">dns.domain_zone</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_in_production': 1,
+            'search_default_commercial_partner_id': context.get('active_id')}</field>
     </record>
 
     <record id="dns_zone_tree" model="ir.ui.view">
@@ -12,8 +14,8 @@
         <field name="arch" type="xml">
             <list decoration-info="state == 'draft'">
                 <field name="complete_name" />
-                <field name="owner_partner_id" />
-                <field name="renew_date" />
+                <field name="commercial_partner_id" />
+                <field name="renewal_date" />
                 <field name="state" />
             </list>
         </field>
@@ -54,14 +56,35 @@
                     </div>
                     <group>
                         <group string="Commercial Informations">
-                            <field name="owner_partner_id" />
-                            <field name="renew_date" />
+                            <field
+                                name="invoice_partner_id"
+                                widget="res_partner_many2one"
+                                context="{'show_address': 1}"
+                            />
                             <field name="other_partner_id" />
+                            <field name="renewal_date" />
                         </group>
                         <group string="Registrar Informations">
-                            <field name="registrar_administrator_partner_id" />
-                            <field name="registrar_invoice_partner_id" />
-                            <field name="registrar_technical_partner_id" />
+                            <field
+                                name="registrar_registrant_partner_id"
+                                widget="res_partner_many2one"
+                                context="{'show_email': 1}"
+                            />
+                            <field
+                                name="registrar_administrator_partner_id"
+                                widget="res_partner_many2one"
+                                context="{'show_email': 1}"
+                            />
+                            <field
+                                name="registrar_invoice_partner_id"
+                                widget="res_partner_many2one"
+                                context="{'show_email': 1}"
+                            />
+                            <field
+                                name="registrar_technical_partner_id"
+                                widget="res_partner_many2one"
+                                context="{'show_email': 1}"
+                            />
                         </group>
                     </group>
 
@@ -89,9 +112,45 @@
         <field name="arch" type="xml">
             <search>
                 <field name="complete_name" />
-                <field name="owner_partner_id" />
-                <field name="renew_date" />
+                <field name="commercial_partner_id" />
+                <field name="renewal_date" />
                 <field name="state" />
+
+                <separator />
+                <filter
+                    string="In Production"
+                    name="in_production"
+                    domain="[('state', '=', 'production')]"
+                />
+                <separator />
+                <filter
+                    string="Short renewal dates"
+                    name="renewal_date_to_come"
+                    domain="[
+                    ('renewal_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                    ('renewal_date', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"
+                />
+
+                <filter
+                    string="Renewal Late"
+                    name="renewal_date_later"
+                    domain="[('renewal_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"
+                />
+
+                <group expand="0" string="Group By">
+                    <filter
+                        string="Partner"
+                        name="by_commercial_partner_id"
+                        domain="[]"
+                        context="{'group_by':'commercial_partner_id'}"
+                    />
+                    <filter
+                        string="Renewal"
+                        name="by_renewal_date"
+                        domain="[]"
+                        context="{'group_by':'renewal_date'}"
+                    />
+                </group>
 
                 <searchpanel>
                     <field
@@ -103,7 +162,7 @@
                     />
                     <field name="state" />
                     <field
-                        name="owner_partner_id"
+                        name="commercial_partner_id"
                         string="Customers"
                         icon="fa-building"
                         enable_counters="1"

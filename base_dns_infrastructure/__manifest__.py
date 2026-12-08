@@ -2,11 +2,14 @@
 
 {
     "name": "Base module for DNS infrastructure",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.1",
     "category": "Services",
     "application": True,
     "external_dependencies": {
-        "python": ["validator-collection"],
+        "python": [
+            "validator-collection",
+            "openupgradelib",
+        ],
     },
     "depends": ["base", "mail"],
     "author": "Elico Corp, "
@@ -20,6 +23,7 @@
         "views/dns_record_type.xml",
         "views/dns_record.xml",
         "views/dns_domain_zone.xml",
+        "views/res_partner.xml",
         "views/dns_menu.xml",
         "security/dns.xml",
         "security/ir.model.access.csv",

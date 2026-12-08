@@ -4,6 +4,9 @@
         <field name="name">DNS Records</field>
         <field name="res_model">dns.record</field>
         <field name="view_mode">list,form</field>
+        <field
+            name="context"
+        >{'search_default_commercial_partner_id': context.get('active_id')}</field>
     </record>
 
     <record id="dns_record_tree" model="ir.ui.view">
@@ -33,7 +36,7 @@
                     </div>
 
                     <notebook>
-                        <page name="dns_informations" string="Technical Informations">
+                        <page name="dns_informations" string="Technical Information">
                             <group>
                                 <group string="Parameters">
                                     <field name="zone_id" />
@@ -46,12 +49,13 @@
                             </group>
                         </page>
 
-                        <page
-                            name="sales_informations"
-                            string="Commercial Informations"
-                        >
-                            <group>
-                                <field name="owner_partner_id" />
+                        <page name="sales_informations" string="Commercial Information">
+                            <group string="Partner Information">
+                                <field
+                                    name="invoice_partner_id"
+                                    widget="res_partner_many2one"
+                                    context="{'show_address': 1}"
+                                />
                                 <field name="other_partner_id" />
                             </group>
                         </page>
@@ -68,6 +72,7 @@
             <search>
                 <field name="zone_id" />
                 <field name="type_id" />
+                <field name="commercial_partner_id" />
                 <searchpanel>
                     <field
                         name="zone_id"
