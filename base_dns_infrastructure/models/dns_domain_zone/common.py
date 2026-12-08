@@ -33,28 +33,76 @@ class DNSDomainZone(models.Model):
         default="draft",
         help="In Production when active otherwise Exception",
         tracking=True,
+        index=True,
     )
 
-    owner_partner_id = fields.Many2one(
-        string="Partner to be invoiced", comodel_name="res.partner"
+    invoice_partner_id = fields.Many2one(
+        string="Invoiced partner in Odoo",
+        help="""
+        In some process, registrant could be different from
+        the invoiced partner
+        """,
+        comodel_name="res.partner",
+        tracking=True,
+        index=True,
+        ondelete="restrict",
     )
+
+    commercial_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="Commercial Partner",
+        store=True,
+        related="invoice_partner_id.commercial_partner_id",
+    )
+
     other_partner_id = fields.Many2one(
-        string="End user of the domain.", comodel_name="res.partner"
+        string="End user of the domain.",
+        comodel_name="res.partner",
+        tracking=True,
+        index=True,
+        help="""
+        Eg, your customer (`invoice_partner_id`) ask you to manage one of his domain
+        and the DNS record pointing (AAA) to a
+        service that is not owned by you customer.
+        In this case the other partner id different
+        from invoice_partner_id and registrant_partner_id
+        """,
     )
 
-    renew_date = fields.Date(string="Renewal Date", tracking=True)
+    renewal_date = fields.Date(tracking=True)
 
+    registrar_partner_id = fields.Many2one(
+        string="Registrar of the domain",
+        help="Eg : OVH, GANDI, etc...",
+        comodel_name="res.partner",
+        tracking=True,
+        index=True,
+    )
+
+    registrar_registrant_partner_id = fields.Many2one(
+        string="Registrant of the domain",
+        help="Legal owner of the domain",
+        comodel_name="res.partner",
+        tracking=True,
+        index=True,
+    )
     registrar_administrator_partner_id = fields.Many2one(
         string="Administrator of the domain from the registrar ",
         comodel_name="res.partner",
+        tracking=True,
+        index=True,
     )
     registrar_invoice_partner_id = fields.Many2one(
         string="Partner Invoiced for this Domain from the registrar",
         comodel_name="res.partner",
+        tracking=True,
+        index=True,
     )
     registrar_technical_partner_id = fields.Many2one(
         string="Technical partner for this Domain from the registrar",
         comodel_name="res.partner",
+        tracking=True,
+        index=True,
     )
 
     record_ids = fields.One2many(
@@ -77,6 +125,7 @@ class DNSDomainZone(models.Model):
         compute="_compute_complete_name",
         recursive=True,
         store=True,
+        index=True,
     )
 
     @api.constrains("complete_name")

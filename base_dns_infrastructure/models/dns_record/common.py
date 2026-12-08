@@ -20,11 +20,35 @@ class DNSRecord(models.Model):
     )
     active = fields.Boolean(default=True)
 
-    owner_partner_id = fields.Many2one(
-        string="Partner who own the record", comodel_name="res.partner"
+    invoice_partner_id = fields.Many2one(
+        string="Invoiced partner in Odoo",
+        help="""
+        In some process, registrant could be different from
+        the invoiced partner
+        """,
+        comodel_name="res.partner",
+        tracking=True,
+        index=True,
+        ondelete="restrict",
     )
+
+    commercial_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="Commercial Partner",
+        store=True,
+        related="invoice_partner_id.commercial_partner_id",
+    )
+
     other_partner_id = fields.Many2one(
-        string="End user of the domain record", comodel_name="res.partner"
+        string="End user of the DNS record",
+        help="""
+        Eg, your customer (`invoice_partner_id`) ask you to manage one of his domain
+        and the DNS record pointing (AAA) to a service
+        that is not owned by you customer.
+        In this case the other partner id
+        is different from invoice partner ID and registrant_partner_id
+        """,
+        comodel_name="res.partner",
     )
 
     zone_id = fields.Many2one(
