@@ -2,7 +2,7 @@
 
 {
     "name": "Base module for DNS infrastructure",
-    "version": "18.0.1.1.1",
+    "version": "18.0.1.1.0",
     "category": "Services",
     "application": True,
     "external_dependencies": {
