@@ -50,6 +50,8 @@ class DNSRecord(models.Model):
         is different from invoice partner ID and registrant_partner_id
         """,
         comodel_name="res.partner",
+        index=True,
+        tracking=True,
     )
 
     zone_id = fields.Many2one(
