@@ -8,6 +8,7 @@ from odoo.exceptions import ValidationError
 
 class DNSRecord(models.Model):
     _name = "dns.record"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _rec_name = "complete_name"
     _order = "complete_name"
     _description = "DNS Record"
